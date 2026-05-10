@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kakakku 🤍</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(180deg, #ffe0ea, #fff7fa);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: url('https://i.imgur.com/YKY28eT.png');
+            opacity: .12;
+            pointer-events: none;
+            animation: sparkle 25s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes sparkle {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-200px);
+            }
+        }
+
+        /* OPENING */
+        .opening {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #ffe0ea, #fff7fa);
+            z-index: 100;
+            transition: 1.5s;
+        }
+
+        .opening.fade {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .card-wrapper {
+            perspective: 1200px;
+            text-align: center;
+        }
+
+        .card {
+            width: 320px;
+            height: 420px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.8s;
+            cursor: pointer;
+        }
+
+        .card.open {
+            transform: rotateY(-180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 25px;
+            backface-visibility: hidden;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, .2);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff9ebc, #ffc7d8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-front h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .card-front p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .card-back {
+            background: white;
+            transform: rotateY(180deg);
+            padding: 40px 25px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .card-back h2 {
+            color: #ff6b9e;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .card-back p {
+            color: #666;
+            line-height: 1.9;
+        }
+
+        .hint {
+            margin-top: 20px;
+            color: #999;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .4;
+            }
+        }
+
+        /* SLIDES */
+        .slider {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            opacity: 0;
+            transition: 1.5s;
+            padding: 20px;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .photos {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .photos img {
+            width: 220px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, .2);
+            transition: .5s;
+        }
+
+        .photos img:hover {
+            transform: scale(1.05);
+        }
+
+        .text {
+            margin-top: 35px;
+            max-width: 850px;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #555;
+            white-space: pre-line;
+            min-height: 220px;
+            padding: 0 15px;
+        }
+
+        /* FLOATING */
+        .floating {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating img {
+            position: absolute;
+            width: 90px;
+            border-radius: 15px;
+            opacity: .45;
+
+            animation:
+                floatUp linear infinite,
+                sway 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(120vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(-120vh) rotate(10deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes sway {
+            from {
+                margin-left: -10px;
+            }
+
+            to {
+                margin-left: 10px;
+            }
+        }
+
+        /* FINAL */
+        .final {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #ffe0ea, #fff7fa);
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: 2s;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .final.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .final-content {
+            max-width: 800px;
+            animation: fadeIn 2s ease;
+        }
+
+        .final h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ff6b9e;
+            margin-bottom: 25px;
+        }
+
+        .final p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #666;
+            white-space: pre-line;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .card {
+                width: 280px;
+                height: 380px;
+            }
+
+            .card-front h1 {
+                font-size: 3rem;
+            }
+
+            .photos img {
+                width: 150px;
+                height: 220px;
+            }
+
+            .text {
+                font-size: 1rem;
+                min-height: 260px;
+            }
+
+            .final h1 {
+                font-size: 3rem;
+            }
+
+            .final p {
+                font-size: 1rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MUSIC -->
+    <audio id="song" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- OPENING -->
+    <div class="opening" id="opening">
+
+        <div class="card-wrapper">
+
+            <div class="card" id="card">
+
+                <div class="card-face card-front">
+                    <h1>Happy Birthday</h1>
+                    <p>Untuk kakak terbaikku 🤍</p>
+                </div>
+
+                <div class="card-face card-back">
+                    <h2>Untuk Kakakku</h2>
+
+                    <p>
+                        Aku punya sesuatu kecil,
+                        tapi penuh rasa sayang.
+
+                        Semoga website ini bisa bikin
+                        kakak tersenyum hari ini 🤍
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="hint">
+                tap kartu untuk membuka ✨
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FLOATING -->
+    <div class="floating" id="floating"></div>
+
+    <!-- SLIDER -->
+    <div class="slider">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <div class="photos">
+                <img src="images1.jpeg">
+                <img src="images2.jpeg">
+            </div>
+
+            <p class="text" data-text="Selamat ulang tahun ya kak 🤍
+
+Hari ini dunia merayakan seseorang
+yang selama ini selalu terlihat kuat,
+padahal diam-diam sering menyimpan lelah sendiri.
+
+Dan aku cuma mau bilang...
+terima kasih karena sudah bertahan sejauh ini.">
+            </p>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <div class="photos">
+                <img src="images3.jpeg">
+            </div>
+
+            <p class="text" data-text="Mungkin aku jarang bilang secara langsung.
+
+Tapi punya kakak seperti kamu
+adalah salah satu hal terbaik
+yang Tuhan kasih di hidupku 🤍">
+            </p>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <div class="photos">
+                <img src="images4.jpeg">
+                <img src="images5.jpeg">
+            </div>
+
+            <p class="text" data-text="Aku tahu...
+kadang hidup tidak berjalan sesuai harapan.
+
+Kadang ada capek
+yang bahkan tidak bisa dijelaskan dengan kata-kata.
+
+Tapi kak,
+tolong jangan menyerah ya 🤍">
+            </p>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <div class="photos">
+                <img src="images6.jpeg">
+            </div>
+
+            <p class="text" data-text="Di balik semua senyum kakak,
+aku tahu ada banyak hal
+yang pernah bikin hati kakak sakit.
+
+Dan aku cuma berharap...
+tahun ini hidup bisa lebih lembut untuk kakak 🤍">
+            </p>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+            <div class="photos">
+                <img src="images7.jpeg">
+                <img src="images8.jpeg">
+            </div>
+
+            <p class="text" data-text="Terima kasih
+karena selalu berusaha ada buat orang lain,
+bahkan saat diri sendiri juga sedang tidak baik-baik saja.
+
+Tidak semua orang bisa sekuat itu 🤍">
+            </p>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+            <div class="photos">
+                <img src="images9.jpeg">
+            </div>
+
+            <p class="text" data-text="Kalau suatu hari kakak merasa sendirian,
+ingat ya...
+
+masih ada aku
+yang selalu sayang sama kakak,
+diam-diam selalu doain kakak,
+dan selalu ingin lihat kakak bahagia 🤍">
+            </p>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="slide">
+            <div class="photos">
+                <img src="images10.jpeg">
+                <img src="images11.jpeg">
+            </div>
+
+            <p class="text" data-text="Aku bangga sama semua hal
+yang berhasil kakak lewati sampai hari ini.
+
+Karena aku tahu...
+menjadi kuat setiap hari itu tidak mudah 🤍">
+            </p>
+        </div>
+
+        <!-- SLIDE 8 -->
+        <div class="slide">
+            <div class="photos">
+                <img src="images12.jpeg">
+            </div>
+
+            <p class="text" data-text="Selamat ulang tahun kakakku 🤍
+
+Semoga semua tangis
+diganti jadi tawa.
+
+Semoga semua kecewa
+diganti jadi bahagia.
+
+Dan semoga hati kakak
+selalu dipeluk hal-hal baik 🤍">
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FINAL -->
+    <div class="final" id="final">
+
+        <div class="final-content">
+
+            <h1>Happy Birthday Kakakku 🤍</h1>
+
+            <p>
+                Aku mungkin bukan adik yang sempurna,
+                tapi aku selalu bersyukur punya kakak seperti kamu.
+
+                Terima kasih sudah hadir,
+                terima kasih sudah bertahan,
+                dan terima kasih sudah menjadi
+                kakak terbaik di hidupku.
+
+                Jangan lupa bahagia ya kak 🤍
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const card = document.getElementById('card');
+        const opening = document.getElementById('opening');
+        const song = document.getElementById('song');
+        const slides = document.querySelectorAll('.slide');
+        const texts = document.querySelectorAll('.text');
+        const floating = document.getElementById('floating');
+        const final = document.getElementById('final');
+
+        let current = 0;
+        let opened = false;
+        let slideInterval;
+
+        // FOTO SESUAI SLIDE
+        const slidePhotos = [
+
+            ['images1.jpeg', 'images2.jpeg'],
+            ['images3.jpeg'],
+            ['images4.jpeg', 'images5.jpeg'],
+            ['images6.jpeg'],
+            ['images7.jpeg', 'images8.jpeg'],
+            ['images9.jpeg'],
+            ['images10.jpeg', 'images11.jpeg'],
+            ['images12.jpeg']
+
+        ];
+
+        // OPEN CARD
+        card.addEventListener('click', () => {
+
+            if (opened) return;
+
+            opened = true;
+
+            card.classList.add('open');
+
+            song.play();
+
+            setTimeout(() => {
+
+                opening.classList.add('fade');
+
+                setTimeout(() => {
+
+                    opening.style.display = 'none';
+
+                    startSlide(0);
+
+                    autoSlide();
+
+                }, 1500);
+
+            }, 3500);
+
+        });
+
+        // AUTO SLIDE
+        function autoSlide() {
+
+            slideInterval = setInterval(() => {
+
+                slides[current].classList.remove('active');
+
+                current++;
+
+                if (current >= slides.length) {
+
+                    clearInterval(slideInterval);
+
+                    showFinal();
+
+                    return;
+                }
+
+                startSlide(current);
+
+            }, 11000);
+
+        }
+
+        // START SLIDE
+        function startSlide(index) {
+
+            slides[index].classList.add('active');
+
+            typeText(texts[index]);
+
+        }
+
+        // TYPING EFFECT
+        function typeText(element) {
+
+            const text = element.dataset.text;
+
+            element.textContent = '';
+
+            let i = 0;
+
+            function typing() {
+
+                if (i < text.length) {
+
+                    element.textContent += text.charAt(i);
+
+                    i++;
+
+                    setTimeout(typing, 35);
+
+                }
+
+            }
+
+            typing();
+
+        }
+
+        // FLOATING PHOTO SESUAI SLIDE
+        function createFloating() {
+
+            const currentPhotos = slidePhotos[current];
+
+            const img = document.createElement('img');
+
+            img.src = currentPhotos[
+                Math.floor(Math.random() * currentPhotos.length)
+            ];
+
+            img.style.left = Math.random() * 100 + 'vw';
+
+            img.style.animationDuration =
+                10 + Math.random() * 10 + 's';
+
+            floating.appendChild(img);
+
+            setTimeout(() => {
+                img.remove();
+            }, 20000);
+
+        }
+
+        setInterval(createFloating, 1200);
+
+        // FINAL
+        function showFinal() {
+
+            setTimeout(() => {
+
+                final.classList.add('show');
+
+            }, 1500);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
